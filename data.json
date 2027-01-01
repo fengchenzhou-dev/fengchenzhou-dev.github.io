@@ -11,19 +11,20 @@
   },
   "items": [
     {
-      "category": "教程",
-      "description": "这是示例条目。在后台点「编辑」改成你的内容，或直接删除后上新。",
-      "featured": true,
-      "iconColor": "#2fbfa5",
-      "iconText": "新",
       "id": "sample-1",
+      "title": "新手入门教程",
+      "subtitle": "示例内容，可在后台修改或删除",
+      "category": "教程",
+      "topic": "新手专区",
+      "tag": "示例",
+      "price": "",
+      "iconText": "新",
+      "iconColor": "#2fbfa5",
+      "iconUrl": "https://fengchenzhou-dev.github.io/images/1798792709576-NQ2Zrdy7ZbDNyBX.webp",
+      "description": "这是示例条目。在后台点「编辑」改成你的内容，或直接删除后上新。",
       "link": "",
       "online": true,
-      "price": "",
-      "subtitle": "示例内容，可在后台修改或删除",
-      "tag": "示例",
-      "title": "新手入门教程",
-      "topic": "新手专区"
+      "featured": true
     },
     {
       "category": "应用",
