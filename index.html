@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微信打开测试</title>
+<meta name="description" content="测试普通网站链接在微信里打开的速度与效果。">
+<meta property="og:title" content="微信打开测试">
+<meta property="og:description" content="测试普通网站链接在微信里打开的速度与效果。">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: "Noto Sans SC", "Source Han Sans SC", -apple-system, "PingFang SC", sans-serif;
+    color: #f4f6f8;
+    background:
+      radial-gradient(420px 320px at 12% 8%, rgba(64,145,180,.28), transparent 65%),
+      radial-gradient(460px 340px at 88% 22%, rgba(196,132,74,.20), transparent 65%),
+      radial-gradient(520px 420px at 50% 96%, rgba(52,140,110,.18), transparent 65%),
+      #0b0e12;
+    min-height: 100dvh;
+    padding: max(20px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+    font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 430px; margin: 0 auto; }
+  .card {
+    border-radius: 28px;
+    padding: 22px 20px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.10);
+    border-top-color: rgba(255,255,255,.34);
+    border-left-color: rgba(255,255,255,.22);
+    box-shadow: 0 18px 44px rgba(32,110,140,.20), inset 0 1px 0 rgba(255,255,255,.14);
+    backdrop-filter: blur(14px);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 12px; border-radius: 999px;
+    background: rgba(52,199,123,.14); color: #7fe3ae;
+    font-size: 13px; font-weight: 600;
+  }
+  h1 { font-size: 30px; line-height: 1.2; margin: 18px 0 8px; letter-spacing: .01em; }
+  .sub { color: rgba(244,246,248,.68); font-size: 15px; line-height: 1.65; margin: 0 0 20px; }
+  .rows { display: grid; gap: 10px; margin-bottom: 18px; }
+  .row {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding: 13px 15px; border-radius: 18px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.07);
+    font-size: 14px;
+  }
+  .row span:first-child { color: rgba(244,246,248,.58); flex: none; }
+  .row span:last-child { font-weight: 600; text-align: right; word-break: break-all; }
+  button {
+    width: 100%; border: 0; border-radius: 18px; padding: 16px;
+    font: inherit; font-size: 16px; font-weight: 700;
+    color: #08130d; background: #5ed69a; cursor: pointer;
+    transition: transform .2s cubic-bezier(.22,1,.36,1), background .2s;
+    touch-action: manipulation; user-select: none;
+  }
+  button:active { transform: scale(.975); background: #79e4b1; }
+  label { display: block; margin: 18px 2px 8px; font-size: 13px; color: rgba(244,246,248,.58); }
+  input {
+    width: 100%; border-radius: 16px; padding: 14px 15px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.24); color: #f4f6f8;
+    font: inherit; font-size: 16px; outline: none;
+  }
+  input:focus { border-color: rgba(94,214,154,.65); }
+  .foot { margin-top: 16px; text-align: center; color: rgba(244,246,248,.42); font-size: 12.5px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <span class="badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      页面已打开
+    </span>
+    <h1>微信打开测试</h1>
+    <p class="sub">看到这一页，说明普通网站链接可以在当前环境打开。下面会自动检测是不是微信内置浏览器。</p>
+
+    <div class="rows">
+      <div class="row"><span>打开环境</span><span id="env">检测中</span></div>
+      <div class="row"><span>打开时间</span><span id="time">—</span></div>
+      <div class="row"><span>页面加载</span><span id="load">—</span></div>
+      <div class="row"><span>屏幕尺寸</span><span id="screen">—</span></div>
+      <div class="row"><span>点击测试</span><span id="count">0 次</span></div>
+    </div>
+
+    <button id="tap" type="button">点我测试点击</button>
+
+    <label for="text">输入测试</label>
+    <input id="text" type="text" placeholder="在这里打几个字试试" autocomplete="off">
+  </section>
+  <p class="foot">免费域名测试页 · 无需登录 · 不收集输入内容</p>
+</main>
+<script>
+  var ua = navigator.userAgent || "";
+  var inWechat = /MicroMessenger/i.test(ua);
+  document.getElementById("env").textContent = inWechat ? "微信内置浏览器" : "普通浏览器";
+  var now = new Date();
+  document.getElementById("time").textContent =
+    now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0") + " " +
+    String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0") + ":" +
+    String(now.getSeconds()).padStart(2, "0");
+  document.getElementById("screen").textContent = window.innerWidth + " × " + window.innerHeight;
+  window.addEventListener("load", function () {
+    var ms = Math.round(performance.now());
+    document.getElementById("load").textContent = ms < 1000 ? ms + " 毫秒" : (ms / 1000).toFixed(2) + " 秒";
+  });
+  var n = 0;
+  document.getElementById("tap").addEventListener("click", function () {
+    n += 1;
+    document.getElementById("count").textContent = n + " 次";
+    this.textContent = "点击正常，再点一次";
+  });
+</script>
+</body>
+</html>
