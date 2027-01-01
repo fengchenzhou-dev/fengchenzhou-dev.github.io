@@ -11,22 +11,6 @@
   },
   "items": [
     {
-      "id": "item-1798792122163",
-      "title": "后台测试",
-      "subtitle": "发布测试",
-      "category": "测试",
-      "topic": "",
-      "tag": "",
-      "price": "",
-      "iconText": "",
-      "iconColor": "#1f8fff",
-      "iconUrl": "",
-      "description": "",
-      "link": "",
-      "online": true,
-      "featured": false
-    },
-    {
       "category": "教程",
       "description": "这是示例条目。在后台点「编辑」改成你的内容，或直接删除后上新。",
       "featured": true,
