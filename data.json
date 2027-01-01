@@ -57,19 +57,20 @@
       "topic": "工具专题"
     },
     {
-      "category": "合集",
-      "description": "这是示例条目。专题页会按这里填的专题名称自动分组。",
-      "featured": false,
-      "iconColor": "#e05299",
-      "iconText": "专",
       "id": "sample-4",
+      "title": "专题精选合集",
+      "subtitle": "示例内容，可在后台修改或删除",
+      "category": "合集",
+      "topic": "热门专题",
+      "tag": "示例",
+      "price": "",
+      "iconText": "专",
+      "iconColor": "#e05299",
+      "iconUrl": "",
+      "description": "这是示例条目。专题页会按这里填的专题名称自动分组。",
       "link": "",
       "online": true,
-      "price": "",
-      "subtitle": "示例内容，可在后台修改或删除",
-      "tag": "示例",
-      "title": "专题精选合集",
-      "topic": "热门专题"
+      "featured": false
     }
   ],
   "siteName": "超自然行动组"
