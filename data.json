@@ -1,11 +1,11 @@
 {
   "announcement": "欢迎来到超自然行动组，新内容会陆续上架，敬请期待。",
   "featured": {
-    "title": "超自然账号抽取教程",
-    "subtitle": "超自然账号抽取教程",
+    "title": "超自然行动组抽号教程",
+    "subtitle": "",
     "iconText": "",
     "iconColor": "#1f8fff",
-    "iconUrl": "https://fengchenzhou-dev.github.io/images/1798810258299-icon.jpg",
+    "iconUrl": "https://fengchenzhou-dev.github.io/images/1798810299141-icon.jpg",
     "description": "这里可以放证书说明、购买方式和教程入口，内容都能在后台修改。",
     "link": ""
   },
@@ -74,5 +74,5 @@
     }
   ],
   "siteName": "超自然行动组",
-  "_publishedAt": 1798810264350
+  "_publishedAt": 1798810324135
 }
