@@ -20,11 +20,13 @@
       "price": "",
       "iconText": "新",
       "iconColor": "#2fbfa5",
-      "iconUrl": "https://fengchenzhou-dev.github.io/images/1798792709576-NQ2Zrdy7ZbDNyBX.webp",
+      "iconUrl": "",
       "description": "这是示例条目。在后台点「编辑」改成你的内容，或直接删除后上新。",
-      "link": "",
+      "link": "https://drive.uc.cn/s/13ac43c6e8714?public=1",
+      "images": [],
       "online": true,
-      "featured": true
+      "featured": true,
+      "publishAt": ""
     },
     {
       "category": "应用",
@@ -74,7 +76,7 @@
     }
   ],
   "siteName": "超自然行动组",
-  "_publishedAt": 1798813603260,
+  "_publishedAt": 1798816295032,
   "logoUrl": "https://fengchenzhou-dev.github.io/images/1798813522439-icon.jpg",
   "tabs": {
     "featured": "精选",
